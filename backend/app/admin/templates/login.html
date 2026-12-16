@@ -1,0 +1,19 @@
+{% extends "auth_base.html" %}
+{% block auth_content %}
+<form id="loginForm" class="auth-form">
+  <label class="field">
+    <span>Email</span>
+    <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+  </label>
+  <label class="field">
+    <span>Password</span>
+    <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••" />
+  </label>
+  <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+  <p class="auth-hint" id="loginHint"></p>
+  <p class="auth-link"><a href="/admin/setup">First-time setup →</a></p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/login.js"></script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "auth_base.html" %}
+{% block auth_content %}
+<form id="setupForm" class="auth-form">
+  <p class="auth-intro">Create your administrator account to finish installing POORIA CMS.</p>
+  <label class="field">
+    <span>Email</span>
+    <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+  </label>
+  <label class="field">
+    <span>Username</span>
+    <input type="text" name="username" required pattern="[a-zA-Z0-9_.-]+" minlength="2" maxlength="80" placeholder="admin" />
+  </label>
+  <label class="field">
+    <span>Display name</span>
+    <input type="text" name="display_name" placeholder="Administrator" />
+  </label>
+  <label class="field">
+    <span>Password (min 8 characters)</span>
+    <input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="••••••••" />
+  </label>
+  <button type="submit" class="btn btn-primary btn-block">Create admin & install</button>
+  <p class="auth-hint" id="setupHint"></p>
+</form>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/setup.js"></script>
+{% endblock %}

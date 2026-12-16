@@ -1,0 +1,22 @@
+{% extends "app.html" %}
+{% block topbar_actions %}
+<select id="contentTypeFilter" class="select"><option value="post">Posts</option><option value="page">Pages</option></select>
+<a class="btn btn-primary btn-sm" href="/admin/content/new">+ New</a>
+{% endblock %}
+{% block view %}
+<div class="card">
+  <div class="toolbar">
+    <input type="search" id="contentSearch" class="input" placeholder="Search content…" />
+  </div>
+  <div class="table-wrap">
+    <table class="table" id="contentTable">
+      <thead><tr><th>Title</th><th>Type</th><th>Status</th><th>Slug</th><th>Updated</th><th class="col-actions">Actions</th></tr></thead>
+      <tbody id="contentBody"><tr><td colspan="6" class="empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pager" id="contentPager"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/content.js"></script>
+{% endblock %}
