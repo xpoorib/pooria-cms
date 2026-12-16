@@ -1,0 +1,17 @@
+{% extends "app.html" %}
+{% block topbar_actions %}
+<button class="btn btn-primary btn-sm" id="newRoleBtn">+ New role</button>
+{% endblock %}
+{% block view %}
+<div class="card">
+  <div class="table-wrap">
+    <table class="table" id="rolesTable">
+      <thead><tr><th>Role</th><th>Description</th><th>Permissions</th><th>System</th><th class="col-actions">Actions</th></tr></thead>
+      <tbody id="rolesBody"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/roles.js"></script>
+{% endblock %}

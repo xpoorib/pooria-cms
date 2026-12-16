@@ -1,0 +1,52 @@
+{% extends "app.html" %}
+{% block view %}
+<div class="editor-layout">
+  <div class="editor-main card">
+    <label class="field">
+      <span>Title</span>
+      <input type="text" id="fldTitle" class="input input-lg" placeholder="Content title" />
+    </label>
+    <label class="field">
+      <span>Body</span>
+      <textarea id="fldBody" class="input textarea" rows="16" placeholder="Write your content…"></textarea>
+    </label>
+  </div>
+  <aside class="editor-side">
+    <div class="card">
+      <div class="card-head"><h3>Publish</h3></div>
+      <div class="card-body">
+        <label class="field"><span>Status</span>
+          <select id="fldStatus" class="select">
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+            <option value="pending">Pending review</option>
+            <option value="scheduled">Scheduled</option>
+          </select>
+        </label>
+        <label class="field"><span>Slug</span><input id="fldSlug" class="input" placeholder="url-slug" /></label>
+        <label class="field"><span>Excerpt</span><textarea id="fldExcerpt" class="input" rows="3"></textarea></label>
+        <button class="btn btn-primary btn-block" id="saveBtn">Save</button>
+        <button class="btn btn-block" id="saveDraftBtn">Save as draft</button>
+        <a class="btn btn-block" id="openBuilder" href="#" hidden>Open in Page Builder</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Organize</h3></div>
+      <div class="card-body">
+        <label class="field"><span>Site</span><select id="fldSite" class="select"></select></label>
+        <label class="field"><span>Type</span>
+          <select id="fldType" class="select"><option value="post">Post</option><option value="page">Page</option></select>
+        </label>
+        <label class="field"><span>Tags (comma-separated)</span><input id="fldTags" class="input" placeholder="news, update" /></label>
+      </div>
+    </div>
+    <div class="card" id="revisionsCard" hidden>
+      <div class="card-head"><h3>Revisions</h3></div>
+      <div class="card-body"><ul class="revision-list" id="revisionList"></ul></div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/editor.js"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "app.html" %}
+{% block topbar_actions %}
+<button class="btn btn-sm" id="previewBtn">👁 Preview</button>
+<button class="btn btn-primary btn-sm" id="saveDocBtn">Save</button>
+{% endblock %}
+{% block view %}
+<div class="builder-layout">
+  <aside class="builder-palette" id="palette">
+    <div class="palette-head">Components</div>
+    <div class="palette-list" id="paletteList"></div>
+  </aside>
+  <section class="builder-canvas-wrap">
+    <div class="builder-canvas" id="canvas"></div>
+  </section>
+  <aside class="builder-inspector" id="inspector">
+    <div class="palette-head">Inspector</div>
+    <div class="inspector-body" id="inspectorBody"><p class="empty">Select a component to edit its properties.</p></div>
+  </aside>
+</div>
+<div class="modal" id="previewModal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel modal-lg">
+    <div class="modal-head"><h3>Preview</h3><button class="icon-btn" data-close>✕</button></div>
+    <iframe id="previewFrame" class="preview-frame"></iframe>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/builder.js"></script>
+{% endblock %}

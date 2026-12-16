@@ -1,0 +1,28 @@
+{% extends "app.html" %}
+{% block view %}
+<div class="grid-cards" id="dashStats">
+  <div class="card stat"><div class="stat-value" id="statSites">—</div><div class="stat-label">Sites</div></div>
+  <div class="card stat"><div class="stat-value" id="statUsers">—</div><div class="stat-label">Users</div></div>
+  <div class="card stat"><div class="stat-value" id="statPages">—</div><div class="stat-label">Pages</div></div>
+  <div class="card stat"><div class="stat-value" id="statPosts">—</div><div class="stat-label">Posts</div></div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>Quick actions</h2></div>
+  <div class="card-body quick-actions">
+    <a class="btn btn-primary" href="/admin/content/new">✍️ New content</a>
+    <a class="btn" href="/admin/content">📝 Manage content</a>
+    <a class="btn" href="/admin/media">🖼️ Media library</a>
+    <a class="btn" href="/admin/users">👥 Users</a>
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>Welcome to POORIA CMS</h2></div>
+  <div class="card-body">
+    <p>POORIA CMS is an independent, modular content management system with a visual page builder, theme and plugin engine, multi-site support, and a versioned REST API.</p>
+    <p>Use the sidebar to navigate. Every action here talks to the <a href="/api/docs" target="_blank">REST API</a> — there are no placeholder controls.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/dashboard.js"></script>
+{% endblock %}

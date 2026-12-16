@@ -1,0 +1,21 @@
+{% extends "app.html" %}
+{% block view %}
+<div class="card">
+  <div class="card-head"><h2>General settings</h2></div>
+  <div class="card-body">
+    <p>Site-level configuration is managed through the API and the per-site settings document.</p>
+    <div class="quick-actions">
+      <a class="btn" href="/api/docs" target="_blank">📖 API docs</a>
+      <a class="btn" href="/admin/sites">🌐 Manage sites</a>
+      <a class="btn" href="/admin/roles">🔑 Manage roles</a>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-head"><h2>System information</h2></div>
+  <div class="card-body" id="sysInfo"><p class="empty">Loading…</p></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/settings.js"></script>
+{% endblock %}

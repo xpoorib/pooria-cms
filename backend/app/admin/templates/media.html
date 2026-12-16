@@ -1,0 +1,13 @@
+{% extends "app.html" %}
+{% block topbar_actions %}
+<label class="btn btn-primary btn-sm" for="uploadInput">⬆ Upload</label>
+<input type="file" id="uploadInput" multiple hidden />
+{% endblock %}
+{% block view %}
+<div class="card">
+  <div class="media-grid" id="mediaGrid"><div class="empty">Loading media…</div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/admin/static/js/media.js"></script>
+{% endblock %}

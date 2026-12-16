@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.tox/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Database & storage runtime data
+storage/*.db
+storage/*.db-journal
+storage/.setup_completed
+storage/media/
+!storage/.gitkeep
+
+# Node / frontend build
+node_modules/
+frontend/admin/static/css/*.map
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

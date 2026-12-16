@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">🧱</span>
+      <span class="brand-name">POORIA</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/admin/dashboard" data-view="dashboard">📊 <span>Dashboard</span></a>
+      <a href="/admin/content" data-view="content">📝 <span>Content</span></a>
+      <a href="/admin/media" data-view="media">🖼️ <span>Media</span></a>
+      <a href="/admin/sites" data-view="sites">🌐 <span>Sites</span></a>
+      <a href="/admin/users" data-view="users">👥 <span>Users</span></a>
+      <a href="/admin/roles" data-view="roles">🔑 <span>Roles</span></a>
+      <a href="/admin/settings" data-view="settings">⚙️ <span>Settings</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip" id="userChip">
+        <span class="avatar" id="userAvatar">…</span>
+        <span class="user-name" id="userName">Loading…</span>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="themeToggle">🌓</button>
+      <a href="/admin/login" class="btn btn-ghost btn-sm" id="logoutBtn">Sign out</a>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <h1 class="page-title">{{ title }}</h1>
+      <div class="topbar-actions">{% block topbar_actions %}{% endblock %}</div>
+    </header>
+    <div class="content" id="viewRoot">
+      {% block view %}{% endblock %}
+    </div>
+    <div class="toast-stack" id="toastStack"></div>
+  </main>
+</div>
+<script>
+  window.__VIEW__ = {{ view | tojson }};
+  window.__CONTENT_ID__ = {{ content_id | tojson if content_id is defined else 'null' }};
+</script>
+{% endblock %}
